@@ -646,7 +646,8 @@ $('b6').onclick=e=>{
     fo=new THREE.InstancedMesh(FG,new THREE.MeshLambertMaterial({map:LT,alphaTest:.5,side:THREE.DoubleSide}),n),
     crownGeo=new THREE.SphereGeometry(2.45,12,9),
     crown=new THREE.InstancedMesh(crownGeo,new THREE.MeshLambertMaterial({color:0xffffff}),n*3),
-    o=new THREE.Object3D(),col=new THREE.Color(),GC=[0xffffff,0xe8f6d8,0xd8ecc0,0xf2fadc,0xc9e2b0],ci=0;
+    o=new THREE.Object3D(),col=new THREE.Color(),GC=[0xffffff,0xe8f6d8,0xd8ecc0,0xf2fadc,0xc9e2b0];
+  let ci=0;
   fo.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1,n)*3),3);
   pts.forEach((q,i)=>{
     const s=.8+Math.random()*.5;
