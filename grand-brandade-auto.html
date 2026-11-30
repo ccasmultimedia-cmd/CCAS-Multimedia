@@ -60,6 +60,24 @@ table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}td{padding
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+
+// Diagnostic visible : affiche directement toute erreur qui bloque le démarrage.
+function showStartupError(message, detail=''){
+  const ov=$('ov');
+  if(!ov) return;
+  ov.style.zIndex='99999';
+  ov.style.background='rgba(20,38,58,.94)';
+  ov.innerHTML='<div class="card"><h2>Le jeu n’a pas pu démarrer</h2><p>Une erreur a interrompu le chargement de la scène 3D.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:12px;border-radius:8px;font-size:13px;color:#14263a"></pre><p>Fais une capture de ce message et envoie-la-moi pour que je corrige précisément le problème.</p><button class="go" onclick="location.reload()">Réessayer</button></div>';
+  ov.querySelector('pre').textContent=String(message)+(detail?'\\n'+detail:'');
+  ov.style.display='flex';
+}
+window.addEventListener('error',e=>{
+  showStartupError(e.message||'Erreur JavaScript inconnue',e.filename?e.filename+':'+e.lineno+':'+e.colno:'');
+});
+window.addEventListener('unhandledrejection',e=>{
+  const r=e.reason;
+  showStartupError(r&&r.message?r.message:String(r),'Erreur asynchrone');
+});
 if(typeof THREE==='undefined'){
   $('ov').innerHTML='<div class="card"><h2>Chargement impossible</h2><p>Le jeu a besoin d’une connexion internet pour charger la 3D. Vérifie la connexion puis recharge la page.</p></div>';
   throw new Error('Three.js absent');
