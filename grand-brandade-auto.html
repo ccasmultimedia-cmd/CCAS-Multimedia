@@ -60,24 +60,14 @@ table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}td{padding
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-
-// Diagnostic visible : affiche directement toute erreur qui bloque le démarrage.
-function showStartupError(message, detail=''){
-  const ov=$('ov');
-  if(!ov) return;
-  ov.style.zIndex='99999';
-  ov.style.background='rgba(20,38,58,.94)';
-  ov.innerHTML='<div class="card"><h2>Le jeu n’a pas pu démarrer</h2><p>Une erreur a interrompu le chargement de la scène 3D.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:12px;border-radius:8px;font-size:13px;color:#14263a"></pre><p>Fais une capture de ce message et envoie-la-moi pour que je corrige précisément le problème.</p><button class="go" onclick="location.reload()">Réessayer</button></div>';
-  ov.querySelector('pre').textContent=String(message)+(detail?'\\n'+detail:'');
-  ov.style.display='flex';
+function showStartupError(message,detail=''){
+  const ov=$('ov');if(!ov)return;
+  ov.style.zIndex='99999';ov.style.background='rgba(20,38,58,.94)';
+  ov.innerHTML='<div class="card"><h2>Le jeu n’a pas pu démarrer</h2><p>Une erreur a interrompu le chargement de la scène 3D.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:12px;border-radius:8px;font-size:13px;color:#14263a"></pre><p>Fais une capture de ce message et envoie-la-moi.</p><button class="go" onclick="location.reload()">Réessayer</button></div>';
+  ov.querySelector('pre').textContent=String(message)+(detail?'\n'+detail:'');ov.style.display='flex';
 }
-window.addEventListener('error',e=>{
-  showStartupError(e.message||'Erreur JavaScript inconnue',e.filename?e.filename+':'+e.lineno+':'+e.colno:'');
-});
-window.addEventListener('unhandledrejection',e=>{
-  const r=e.reason;
-  showStartupError(r&&r.message?r.message:String(r),'Erreur asynchrone');
-});
+window.addEventListener('error',e=>showStartupError(e.message||'Erreur JavaScript inconnue',e.filename?e.filename+':'+e.lineno+':'+e.colno:''));
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;showStartupError(r&&r.message?r.message:String(r),'Erreur asynchrone')});
 if(typeof THREE==='undefined'){
   $('ov').innerHTML='<div class="card"><h2>Chargement impossible</h2><p>Le jeu a besoin d’une connexion internet pour charger la 3D. Vérifie la connexion puis recharge la page.</p></div>';
   throw new Error('Three.js absent');
@@ -144,7 +134,7 @@ function label(t,x,y,z){
 const hex=c=>[(c>>16&255)/255,(c>>8&255)/255,(c&255)/255];
 const dec=(a,o)=>{const p=[];let x=a[o]/2,z=a[o+1]/2;p.push([x,z]);for(let i=o+2;i<a.length;i+=2){x+=a[i]/2;z+=a[i+1]/2;p.push([x,z])}return p};
 const G=s=>({p:[],c:[],u:[],s}),WH=[1,1,1];
-const gW=[...Array(11)].map(()=>G(4)),gB=[...Array(4)].map(()=>G(8)),gR=G(4),gA=G(6),gP=G(3),gG=G(6),gF=G(6),gWt=G(5),gWater=G(5);
+const gW=[...Array(11)].map(()=>G(4)),gB=[...Array(4)].map(()=>G(8)),gR=G(4),gA=G(6),gP=G(3),gG=G(6),gF=G(6),gWt=G(5);
 function T(g,ax,ay,az,bx,by,bz,cx,cy,cz,c){
   g.p.push(ax,ay,az,bx,by,bz,cx,cy,cz);g.c.push(c[0],c[1],c[2],c[0],c[1],c[2],c[0],c[1],c[2]);
   const s=g.s;g.u.push(ax/s,az/s,bx/s,bz/s,cx/s,cz/s);
@@ -158,9 +148,7 @@ function W(g,ax,az,ex,ez,y0,y1,kb,kt,u1,v1){
 const sh=y=>.66+.34*Math.min(1,y/9);
 function flat(g,p,y,c){
   try{const f=THREE.ShapeUtils.triangulateShape(p.map(q=>new THREE.Vector2(q[0],q[1])),[]);
-    for(const t of f){const a=p[t[0]],b=p[t[1]],d=p[t[2]];
-      if(g===gWater){const n=Math.max(2,Math.min(18,Math.ceil(Math.max(Math.hypot(a[0]-b[0],a[1]-b[1]),Math.hypot(b[0]-d[0],b[1]-d[1]),Math.hypot(d[0]-a[0],d[1]-a[1]))/2.5)));const v=(i,j)=>[a[0]+(b[0]-a[0])*i/n+(d[0]-a[0])*j/n,a[1]+(b[1]-a[1])*i/n+(d[1]-a[1])*j/n];for(let i=0;i<n;i++)for(let j=0;j<n-i;j++){const p0=v(i,j),p1=v(i+1,j),p2=v(i,j+1);T(g,p0[0],y,p0[1],p1[0],y,p1[1],p2[0],y,p2[1],c);if(i+j<n-1){const p3=v(i+1,j+1);T(g,p1[0],y,p1[1],p3[0],y,p3[1],p2[0],y,p2[1],c)}}}
-      else T(g,a[0],y,a[1],b[0],y,b[1],d[0],y,d[1],c)}}catch(e){}
+    for(const t of f){const a=p[t[0]],b=p[t[1]],d=p[t[2]];T(g,a[0],y,a[1],b[0],y,b[1],d[0],y,d[1],c)}}catch(e){}
 }
 const QD=(g,a,b,c_,d,c)=>{T(g,a[0],a[1],a[2],b[0],b[1],b[2],c_[0],c_[1],c_[2],c);T(g,a[0],a[1],a[2],c_[0],c_[1],c_[2],d[0],d[1],d[2],c)};
 function cube(g,x,y,z,w,hh,d,c){const a=x-w/2,b=x+w/2,e=z-d/2,f=z+d/2,t=y+hh;
@@ -303,6 +291,15 @@ const TX_WATER=tex(256,256,(x,n)=>{
   x.putImageData(im,0,0);
 });
 
+/* relief de l'eau (carte de normales dessinée par le code) : donne des reflets qui scintillent sans déformer la surface */
+const TX_WNORM=tex(256,256,(x,n)=>{
+  const im=x.createImageData(n,n),d=im.data,H=(px,py)=>NZ[(((py+n)%n)*2)*NS+(((px+n)%n)*2)];
+  for(let py=0;py<n;py++)for(let px=0;px<n;px++){
+    const gx=(H(px-1,py)-H(px+1,py))*5,gy=(H(px,py-1)-H(px,py+1))*5,l=Math.hypot(gx,gy,1),i=(py*n+px)*4;
+    d[i]=(gx/l*.5+.5)*255;d[i+1]=(gy/l*.5+.5)*255;d[i+2]=(1/l*.5+.5)*255;d[i+3]=255;
+  }
+  x.putImageData(im,0,0);
+});
 /* photos de matière facultatives (textures/plaster.jpg, stone.jpg, roof.jpg, asphalt.jpg, cobble.jpg, grass.jpg) */
 {let rt=0;['plaster','stone','roof','asphalt','cobble','grass'].forEach(k=>{
   const im=new Image();im.onload=()=>{PHOTO[k]=im;clearTimeout(rt);rt=setTimeout(()=>TEXS.forEach(t=>t.redraw()),300)};im.src='textures/'+k+'.jpg';
@@ -311,9 +308,9 @@ const gm=new THREE.Mesh(new THREE.PlaneGeometry(E[1]-E[0]+800,E[3]-E[2]+800),new
 gm.rotation.x=-Math.PI/2;gm.position.set((E[0]+E[1])/2,-.05,(E[2]+E[3])/2);gm.receiveShadow=true;S.add(gm);
 
 /* parcs, eaux, places */
-D.A.forEach(a=>{const k=a[0];flat([gG,gWater,gP][k],dec(a,1),[.02,.035,.02][k],WH)});
+D.A.forEach(a=>{const k=a[0];flat([gG,gWt,gP][k],dec(a,1),[.02,.022,.02][k],WH)});
 /* rues : trottoirs, chaussée, marquage */
-const RW=[7,5,4,2.2,3],RY=[.03,.04,.06,.05,.045];
+const RW=[7,5,4,2.2,3],RY=[.03,.04,.06,.05,.022];
 const roads=D.R.map(r=>({c:r[0],p:dec(r,1)}));
 function ribbon(g,p,w,y,c){
   for(let i=1;i<p.length;i++){
@@ -506,7 +503,6 @@ D.M.forEach(m=>MOD[m.k]&&MOD[m.k](m));
  for(let k=0;k<48;k++){const t=k/48*6.2832,x=(a+1.5)*Math.cos(t),z=(b+1.5)*Math.sin(t);pts.push([cx+x*ct+z*st,cz-x*st+z*ct])}
  pts.forEach((p,i)=>{const q=pts[(i+1)%48];segs.push([p[0],p[1],q[0],q[1]])});
 }
-const waterWaveUniforms={time:{value:0}};
 function mesh(g,map){
   if(!g.p.length)return;
   const ge=new THREE.BufferGeometry();
@@ -514,24 +510,14 @@ function mesh(g,map){
   ge.setAttribute('color',new THREE.Float32BufferAttribute(g.c,3));
   ge.setAttribute('uv',new THREE.Float32BufferAttribute(g.u,2));
   ge.computeVertexNormals();
-  let mat;
-  if(map===TX_WATER){
-    mat=new THREE.MeshPhongMaterial({vertexColors:true,map,side:THREE.DoubleSide,shininess:85,specular:0x9bd8e8});
-    mat.onBeforeCompile=shader=>{
-      shader.uniforms.uWaveTime=waterWaveUniforms.time;
-      shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nuniform float uWaveTime;');
-      shader.vertexShader=shader.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nfloat wx0=position.x; float wz0=position.z;\nfloat a1=0.16*cos(wx0*0.105+wz0*0.072+uWaveTime*1.35);\nfloat a2=0.095*cos(wx0*0.19-wz0*0.13-uWaveTime*1.8);\nfloat a3=0.055*cos(wz0*0.31+uWaveTime*2.4);\nfloat dhx=-0.16*0.105*sin(wx0*0.105+wz0*0.072+uWaveTime*1.35)-0.095*0.19*sin(wx0*0.19-wz0*0.13-uWaveTime*1.8);\nfloat dhz=-0.16*0.072*sin(wx0*0.105+wz0*0.072+uWaveTime*1.35)+0.095*0.13*sin(wx0*0.19-wz0*0.13-uWaveTime*1.8)-0.055*0.31*sin(wz0*0.31+uWaveTime*2.4);\nobjectNormal=normalize(vec3(-dhx,1.0,-dhz));');
-      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y += 0.16*sin(position.x*0.105+position.z*0.072+uWaveTime*1.35)+0.095*sin(position.x*0.19-position.z*0.13-uWaveTime*1.8)+0.055*sin(position.z*0.31+uWaveTime*2.4);');
-    };
-    mat.customProgramCacheKey=()=> 'brandade-water-waves-v1';
-  }else mat=new THREE.MeshLambertMaterial({vertexColors:true,map:map||null,side:THREE.DoubleSide});
-  const m=new THREE.Mesh(ge,mat);
-  m.castShadow=map!==TX_WATER;m.receiveShadow=true;S.add(m);
+  const wat=map===TX_WATER,
+    m=new THREE.Mesh(ge,wat?new THREE.MeshPhongMaterial({vertexColors:true,map,normalMap:TX_WNORM,normalScale:new THREE.Vector2(.7,.7),shininess:70,specular:0x8fb7c9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}):new THREE.MeshLambertMaterial({vertexColors:true,map:map||null,side:THREE.DoubleSide}));
+  m.castShadow=!wat;m.receiveShadow=true;S.add(m);
   g.p=[];g.c=[];g.u=[];
   return ge;
 }
 gW.forEach((g,i)=>mesh(g,FAC[i]));gB.forEach((g,i)=>mesh(g,GFS[i]));
-const roofGeo=mesh(gR,TX_ROOF);mesh(gA,TX_ASPH);mesh(gP,TX_PAVE);mesh(gG,TX_GRASS);mesh(gF,null);mesh(gWt,null);mesh(gWater,TX_WATER);mesh(gM,null);
+const roofGeo=mesh(gR,TX_ROOF);mesh(gA,TX_ASPH);mesh(gP,TX_PAVE);mesh(gG,TX_GRASS);mesh(gF,null);mesh(gWt,TX_WATER);mesh(gM,null);
 /* ---------- photo aérienne IGN (BD ORTHO, Licence Ouverte) : chargée autour du joueur ---------- */
 const GEO=D.GEO,ZM=18,N2=2**ZM,RAVG=[.66,.30,.17],tiles=new Map();
 let tileT=0,oks=0,errs=0;
@@ -613,51 +599,58 @@ $('b6').onclick=e=>{
       for(let s=4;s<l-3&&pts.length<2600;s+=16){side=-side;pts.push([a[0]+ux*s-uz*o*side,a[1]+uz*s+ux*o*side])}
     }
   }
-  /* feuillage : cartes croisées portant une texture de feuilles (touffu, pour très peu de polygones) */
+  /* feuillage : 21 touffes de feuilles (cartes à bords découpés) réparties en volume : houppier dense, aucune boule lisse */
   const lc=document.createElement('canvas');lc.width=lc.height=256;const lg=lc.getContext('2d');
-  for(let i=0;i<1100;i++){
-    const a=Math.random()*6.283,r=Math.sqrt(Math.random())*112,x=128+Math.cos(a)*r,y=128+Math.sin(a)*r*.92,sh=y/256;
+  for(let i=0;i<1500;i++){
+    const a=Math.random()*6.283,r=Math.pow(Math.random(),.6)*118,x=128+Math.cos(a)*r,y=128+Math.sin(a)*r*.9,sh=y/256;
     lg.save();lg.translate(x,y);lg.rotate(Math.random()*6.283);
-    lg.fillStyle='hsl('+(88+Math.random()*26)+','+(38+Math.random()*22)+'%,'+(18+(1-sh)*26+Math.random()*10)+'%)';
-    lg.beginPath();lg.ellipse(0,0,5+Math.random()*7,2.5+Math.random()*3.5,0,0,6.283);lg.fill();lg.restore();
+    lg.fillStyle='hsl('+(84+Math.random()*30)+','+(36+Math.random()*26)+'%,'+(14+(1-sh)*30+Math.random()*12)+'%)';
+    lg.beginPath();lg.ellipse(0,0,4+Math.random()*7,2+Math.random()*3.2,0,0,6.283);lg.fill();lg.restore();
   }
-  for(let i=0;i<220;i++){
-    const a=Math.random()*6.283,r=Math.sqrt(Math.random())*100,x=128+Math.cos(a)*r,y=100+Math.sin(a)*r*.7;
-    lg.save();lg.translate(x,y);lg.rotate(Math.random()*6.283);lg.fillStyle='hsl('+(96+Math.random()*20)+',55%,'+(48+Math.random()*14)+'%)';
-    lg.beginPath();lg.ellipse(0,0,4+Math.random()*5,2+Math.random()*2.5,0,0,6.283);lg.fill();lg.restore();
+  for(let i=0;i<320;i++){
+    const a=Math.random()*6.283,r=Math.sqrt(Math.random())*95,x=118+Math.cos(a)*r,y=96+Math.sin(a)*r*.7;
+    lg.save();lg.translate(x,y);lg.rotate(Math.random()*6.283);lg.fillStyle='hsl('+(92+Math.random()*24)+',58%,'+(46+Math.random()*16)+'%)';
+    lg.beginPath();lg.ellipse(0,0,3.5+Math.random()*5,1.8+Math.random()*2.4,0,0,6.283);lg.fill();lg.restore();
   }
   const LT=new THREE.CanvasTexture(lc);LT.anisotropy=4;
-  const cpos=[],cuv=[],cnor=[];
-  function card(w,h,ry,tilt,yy){
-    const c=Math.cos(ry),s=Math.sin(ry),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const cpos=[],cuv=[],ccol=[],cnor=[];
+  function clump(cx,cy,cz,w,h,ry,tilt,roll){
+    const cr=Math.cos(ry),sr=Math.sin(ry),ct=Math.cos(tilt),st=Math.sin(tilt),cl=Math.cos(roll),sl=Math.sin(roll);
     const P=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]],U=[[0,0],[1,0],[1,1],[0,1]];
-    const V=P.map(([x,y])=>{const Y=y*ct,Z=y*st;return[x*c+Z*s,Y+yy,-x*s+Z*c]});
-    [0,1,2,0,2,3].forEach(k=>{const v=V[k];cpos.push(v[0],v[1],v[2]);cuv.push(U[k][0],U[k][1]);const ny=v[1]+1.5,l=Math.hypot(v[0],ny,v[2])||1;cnor.push(v[0]/l,ny/l,v[2]/l)});
+    const V=P.map(([x0,y0])=>{const x=x0*cl-y0*sl,y=x0*sl+y0*cl,y1=y*ct,z1=y*st;return[x*cr+z1*sr+cx,y1+cy,-x*sr+z1*cr+cz]});
+    [0,1,2,0,2,3].forEach(k=>{
+      const v=V[k],g=Math.max(.55,Math.min(1.08,.58+(v[1]+2.6)*.1));
+      ccol.push(g,g,g);cpos.push(v[0],v[1],v[2]);cuv.push(U[k][0],U[k][1]);
+      const ny=v[1]+1.3,l=Math.hypot(v[0],ny,v[2])||1;cnor.push(v[0]/l,ny/l,v[2]/l);
+    });
   }
-  card(7.4,6.2,0,0,0);card(7.4,6.2,1.047,0,0);card(7.4,6.2,2.094,0,0);card(6.6,6.6,.3,Math.PI/2,-.9);card(5.4,5.4,.9,Math.PI/2,.9);
+  const rs=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+  [[7,2.5,-1.5,4.2],[8,3.0,.5,4.6],[5,1.7,2.4,3.8]].forEach(([nn,rad,yy,sz])=>{
+    for(let k=0;k<nn;k++){
+      const a=k/nn*6.283+rs()*.6,r=rad*(.75+rs()*.5);
+      clump(Math.cos(a)*r,yy+(rs()-.5)*.9,Math.sin(a)*r,sz*(.85+rs()*.3),sz*(.8+rs()*.3),a+(rs()-.5)*1.4,(rs()-.5)*.9,(rs()-.5)*1.2);
+    }
+  });
+  clump(0,3.2,0,3.6,3.2,rs()*6,.3,0);
   const FG=new THREE.BufferGeometry();
-  FG.setAttribute('position',new THREE.Float32BufferAttribute(cpos,3));FG.setAttribute('uv',new THREE.Float32BufferAttribute(cuv,2));FG.setAttribute('normal',new THREE.Float32BufferAttribute(cnor,3));
+  FG.setAttribute('position',new THREE.Float32BufferAttribute(cpos,3));FG.setAttribute('uv',new THREE.Float32BufferAttribute(cuv,2));
+  FG.setAttribute('color',new THREE.Float32BufferAttribute(ccol,3));FG.setAttribute('normal',new THREE.Float32BufferAttribute(cnor,3));
   const bk=document.createElement('canvas');bk.width=64;bk.height=128;const bg=bk.getContext('2d');
   bg.fillStyle='#7d7360';bg.fillRect(0,0,64,128);
   for(let i=0;i<70;i++){bg.fillStyle=['rgba(205,195,165,.5)','rgba(80,70,52,.45)','rgba(150,160,120,.35)'][i%3];bg.beginPath();bg.ellipse(Math.random()*64,Math.random()*128,4+Math.random()*9,3+Math.random()*8,0,0,6.3);bg.fill()}
   const BT=new THREE.CanvasTexture(bk);BT.wrapS=BT.wrapT=THREE.RepeatWrapping;
   const n=pts.length,
-    tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.2,.34,4.4,8),new THREE.MeshLambertMaterial({map:BT}),n),
-    fo=new THREE.InstancedMesh(FG,new THREE.MeshLambertMaterial({map:LT,alphaTest:.5,side:THREE.DoubleSide}),n),
-    crownGeo=new THREE.SphereGeometry(2.45,12,9),
-    crown=new THREE.InstancedMesh(crownGeo,new THREE.MeshLambertMaterial({color:0xffffff}),n*3),
+    tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.2,.34,4.6,8),new THREE.MeshLambertMaterial({map:BT}),n),
+    fo=new THREE.InstancedMesh(FG,new THREE.MeshLambertMaterial({map:LT,alphaTest:.5,side:THREE.DoubleSide,vertexColors:true}),n),
     o=new THREE.Object3D(),col=new THREE.Color(),GC=[0xffffff,0xe8f6d8,0xd8ecc0,0xf2fadc,0xc9e2b0];
-  let ci=0;
   fo.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1,n)*3),3);
   pts.forEach((q,i)=>{
     const s=.8+Math.random()*.5;
-    o.position.set(q[0],2.2*s,q[1]);o.rotation.set(0,Math.random()*6,0);o.scale.set(s,s,s);o.updateMatrix();tr.setMatrixAt(i,o.matrix);
-    o.position.set(q[0],6.6*s,q[1]);o.rotation.set(0,Math.random()*6,0);o.scale.set(s,s*(.9+Math.random()*.25),s);o.updateMatrix();fo.setMatrixAt(i,o.matrix);
+    o.position.set(q[0],2.3*s,q[1]);o.rotation.set(0,Math.random()*6,0);o.scale.set(s,s,s);o.updateMatrix();tr.setMatrixAt(i,o.matrix);
+    o.position.set(q[0],6.4*s,q[1]);o.rotation.set(0,Math.random()*6,0);o.scale.set(s,s*(.9+Math.random()*.25),s);o.updateMatrix();fo.setMatrixAt(i,o.matrix);
     col.setHex(GC[i%5]);fo.setColorAt(i,col);
-    /* Trois volumes sphériques chevauchés donnent une vraie couronne en 3D. */
-    for(let j=0;j<3;j++){const ang=j*2.094+Math.random()*.22,rad=1.05*s;o.position.set(q[0]+Math.cos(ang)*rad,6.45*s+(j===2?.65:0),q[1]+Math.sin(ang)*rad);o.rotation.set(0,Math.random()*6,0);o.scale.set(s*(.82+Math.random()*.12),s*(.78+Math.random()*.16),s*(.82+Math.random()*.12));o.updateMatrix();crown.setMatrixAt(ci,o.matrix);col.setHex([0x477b35,0x568b3d,0x659746][j]);crown.setColorAt(ci,col);ci++}
   });
-  tr.castShadow=true;crown.castShadow=true;tr.frustumCulled=fo.frustumCulled=crown.frustumCulled=false;S.add(tr,fo,crown);
+  tr.castShadow=true;tr.frustumCulled=fo.frustumCulled=false;S.add(tr,fo);
 }
 D.L.forEach(l=>label(l.n[0].toUpperCase()+l.n.slice(1),l.lx,l.ly,l.lz));
 label('Centre Multimédia (CCAS)',D.S[0],18,D.S[1]);box(.5,16,.5,D.S[0]+2.5,8,D.S[1],0x4a90c8);
@@ -1037,7 +1030,7 @@ function update(dt){
   pl.position.set(P.x,0,P.z);pl.rotation.y=-P.h;
   {const tm=performance.now();pcArrow.position.y=4.2+Math.sin(tm/260)*.25;pcRing.material.opacity=.42+.15*Math.sin(tm/300)}
   sun.position.set(P.x-45,85,P.z+40);sun.target.position.set(P.x,0,P.z);
-  TX_WATER.offset.x+=dt*.012;TX_WATER.offset.y+=dt*.006;waterWaveUniforms.time.value+=dt;tileT-=dt;if(tileT<0){tileT=.6;updTiles()}
+  TX_WATER.offset.x+=dt*.012;TX_WATER.offset.y+=dt*.006;tileT-=dt;if(tileT<0){tileT=.6;updTiles()}
   const cd=[12,17,8][camMode],ch=[26,11,8][camMode];
   CT.set(P.x-fx*cd,ch,P.z-fz*cd);C.position.lerp(CT,1-Math.pow(.002,dt));
   C.lookAt(P.x+fx*5,1,P.z+fz*5);
