@@ -17,6 +17,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #f2b632;outline-offse
 #set{position:fixed;top:8px;right:8px;display:flex;flex-direction:column;gap:6px}
 #set button{background:rgba(20,38,58,.88);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px;text-align:left}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(25,15,5,.32) 100%)}
+#streetName{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(6px);z-index:20;opacity:0;transition:opacity .35s,transform .35s;background:rgba(20,38,58,.82);color:#fff;padding:7px 16px;border-radius:8px;font-size:16px;letter-spacing:.2px;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap;max-width:85vw;overflow:hidden;text-overflow:ellipsis}
+#streetName.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#streetName small{font-size:10px;opacity:.72;letter-spacing:1.2px;margin-right:8px}
+@media(hover:none){#streetName{bottom:104px;font-size:14px;padding:6px 12px}}
 #toast{position:fixed;top:42%;left:50%;transform:translateX(-50%);background:#14263a;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:18px}
 #ov{position:fixed;inset:0;background:rgba(20,38,58,.62);display:flex;align-items:center;justify-content:center;padding:12px}
 .card{background:#fff;color:#14263a;border-radius:16px;padding:22px 26px;max-width:580px;width:100%;max-height:92vh;overflow:auto;font-size:18px;line-height:1.45}
@@ -54,6 +58,7 @@ table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}td{padding
   <button id="b8">🚗 Twingo jaune</button>
 </div>
 <div id="toast"></div>
+<div id="streetName" aria-live="polite"><small>RUE</small><span></span></div>
 <div id="tc"><div><b data-k="left">◀</b><b data-k="right">▶</b></div><div><b data-k="up">▲</b><b data-k="down">▼</b></div></div>
 <div id="ov"></div>
 
@@ -312,6 +317,77 @@ D.A.forEach(a=>{const k=a[0];flat([gG,gWt,gP][k],dec(a,1),[.02,.022,.02][k],WH)}
 /* rues : trottoirs, chaussée, marquage */
 const RW=[7,5,4,2.2,3],RY=[.03,.04,.06,.05,.022];
 const roads=D.R.map(r=>({c:r[0],p:dec(r,1)}));
+
+/* ---------- noms des rues (OpenStreetMap) ---------- */
+const streetLabel=$('streetName'),streetText=streetLabel.querySelector('span');
+let namedStreetSegments=[],streetDataReady=false,streetLast='',streetCandidate='',streetCandidateCount=0,streetShowUntil=0,streetCheckAt=0;
+function streetWorldPoint(lat,lon){
+  return [(lon-GEO.lon0)*GEO.kx,-(lat-GEO.lat0)*GEO.kz];
+}
+async function loadStreetNames(){
+  const south=GEO.lat0-D[ 'E' ][3]/GEO.kz;
+  const north=GEO.lat0-D[ 'E' ][2]/GEO.kz;
+  const west=GEO.lon0+D[ 'E' ][0]/GEO.kx;
+  const east=GEO.lon0+D[ 'E' ][1]/GEO.kx;
+  const bbox=[south,west,north,east].join(',');
+  const query='[out:json][timeout:25];way["highway"]["name"]('+bbox+');out geom;';
+  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  for(const endpoint of endpoints){
+    try{
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(query),signal:controller.signal});
+      clearTimeout(timer);
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      const data=await response.json(),segments=[];
+      for(const way of data.elements||[]){
+        if(!way.tags||!way.tags.name||!way.geometry||way.geometry.length<2)continue;
+        const name=way.tags.name.trim();
+        if(!name)continue;
+        for(let i=1;i<way.geometry.length;i++){
+          const a=streetWorldPoint(way.geometry[i-1].lat,way.geometry[i-1].lon);
+          const b=streetWorldPoint(way.geometry[i].lat,way.geometry[i].lon);
+          segments.push({name,a,b});
+        }
+      }
+      if(segments.length){
+        namedStreetSegments=segments;streetDataReady=true;
+        console.info('Noms de rues chargés : '+segments.length+' segments');
+        return;
+      }
+    }catch(err){console.warn('Chargement des noms de rues impossible depuis '+endpoint,err)}
+  }
+}
+function nearestStreetName(x,z){
+  let best=null,bestD2=Infinity;
+  for(const s of namedStreetSegments){
+    const dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],l2=dx*dx+dz*dz;
+    let t=l2?((x-s.a[0])*dx+(z-s.a[1])*dz)/l2:0;
+    t=Math.max(0,Math.min(1,t));
+    const ex=x-(s.a[0]+t*dx),ez=z-(s.a[1]+t*dz),d2=ex*ex+ez*ez;
+    if(d2<bestD2){bestD2=d2;best=s}
+  }
+  return best&&bestD2<14*14?best.name:'';
+}
+function updateStreetName(now){
+  if(!streetDataReady||now-streetCheckAt<350)return;
+  streetCheckAt=now;
+  const name=nearestStreetName(P.x,P.z);
+  if(name){
+    if(name===streetCandidate)streetCandidateCount++;
+    else{streetCandidate=name;streetCandidateCount=1}
+    if(name!==streetLast&&streetCandidateCount>=2){
+      streetLast=name;streetText.textContent=name;
+      streetLabel.classList.add('show');streetShowUntil=now+2800;
+    }else if(name===streetLast&&streetLabel.classList.contains('show')){
+      streetShowUntil=now+900;
+    }
+  }else{
+    streetCandidate='';streetCandidateCount=0;
+  }
+  if(now>streetShowUntil)streetLabel.classList.remove('show');
+}
+loadStreetNames();
+
 function ribbon(g,p,w,y,c){
   for(let i=1;i<p.length;i++){
     let x1=p[i-1][0],z1=p[i-1][1],x2=p[i][0],z2=p[i][1];
@@ -1020,6 +1096,7 @@ onresize=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;
 
 /* ---------- boucle ---------- */
 function update(dt){
+  updateStreetName(performance.now());
   const a=K.up-K.down;
   P.v+=a*26*dt;P.v-=P.v*(a?1.1:2.6)*dt;P.v=Math.max(-6,Math.min(18,P.v));
   P.h+=(K.right-K.left)*2*dt*Math.max(-1,Math.min(1,P.v/5));
