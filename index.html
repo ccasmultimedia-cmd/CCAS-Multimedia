@@ -158,242 +158,211 @@ nav a.active {
 
 
 /* =========================================
-   ILLUSTRATION
+   ILLUSTRATION NUMÉRIQUE FLOTTANTE
 ========================================= */
 
 .hero-illustration {
     position: relative;
-
     min-height: 430px;
-
     display: flex;
     justify-content: center;
     align-items: center;
+    isolation: isolate;
 }
 
-.hero-illustration img {
-    width: 100%;
-    max-width: 560px;
-
-    max-height: 450px;
-
-    object-fit: contain;
-
-    position: relative;
-    z-index: 3;
+/* Halo doux derrière les objets */
+.hero-illustration::before {
+    content: "";
+    position: absolute;
+    width: 88%;
+    height: 72%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(117, 190, 239, .22), rgba(255,255,255,0) 70%);
+    z-index: -2;
 }
 
-
-/* =========================================
-   DÉCORATIONS
-========================================= */
+.hero-illustration::after {
+    content: "";
+    position: absolute;
+    width: 92%;
+    height: 54%;
+    border: 3px solid rgba(112, 184, 232, .20);
+    border-left-color: transparent;
+    border-right-color: rgba(112, 184, 232, .12);
+    border-radius: 50%;
+    transform: rotate(-12deg);
+    z-index: -1;
+}
 
 .decor {
     position: absolute;
-
-    z-index: 1;
-
-    opacity: .78;
-
-    animation: float 4s ease-in-out infinite;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
     user-select: none;
-
     pointer-events: none;
+    filter: drop-shadow(0 9px 10px rgba(37, 91, 145, .13));
+    animation: float 5s ease-in-out infinite;
+    will-change: transform;
 }
 
+.decor span {
+    display: block;
+}
 
-/* Gros éléments */
+/* Grand arobase central */
+.at-symbol {
+    position: relative;
+    z-index: 2;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 145px;
+    font-weight: bold;
+    line-height: 1;
+    background: linear-gradient(145deg, #72dcf5 0%, #258fe8 48%, #1456c8 100%);
+    text-shadow: 0 5px 0 rgba(16, 75, 170, .22);
+    box-shadow: inset 0 7px 12px rgba(255,255,255,.55),
+                0 16px 30px rgba(37, 116, 194, .24);
+    animation: atFloat 6s ease-in-out infinite;
+}
 
+/* Objets numériques */
 .decor.laptop {
-    top: 20px;
-    left: 15px;
-
-    font-size: 32px;
-
-    animation-delay: .3s;
+    left: 2%;
+    top: 28%;
+    font-size: 76px;
+    animation-delay: -.8s;
+    animation-duration: 6.2s;
 }
 
 .decor.mouse {
-    bottom: 65px;
-    left: 5px;
-
-    font-size: 34px;
-
-    animation-delay: 1s;
+    right: 7%;
+    bottom: 20%;
+    font-size: 68px;
+    animation-delay: -2s;
+    animation-duration: 5.4s;
 }
 
 .decor.phone {
-    right: 10px;
-    bottom: 45px;
-
-    font-size: 34px;
-
-    animation-delay: 1.7s;
+    right: 4%;
+    top: 13%;
+    font-size: 48px;
+    animation-delay: -1.4s;
+    animation-duration: 6.8s;
 }
 
 .decor.keyboard {
-    right: 5px;
-    top: 75px;
-
-    font-size: 31px;
-
-    animation-delay: .6s;
+    left: 17%;
+    bottom: 12%;
+    font-size: 48px;
+    animation-delay: -2.7s;
+    animation-duration: 5.8s;
 }
 
 .decor.globe {
-    bottom: 5px;
-    right: 105px;
-
-    font-size: 32px;
-
-    animation-delay: 2s;
+    right: 19%;
+    bottom: 5%;
+    font-size: 53px;
+    animation-delay: -.5s;
+    animation-duration: 7s;
 }
 
-
-/* Nouveaux petits éléments */
-
 .decor.mail {
-    top: 155px;
-    left: 65px;
-
-    font-size: 25px;
-
-    opacity: .55;
-
-    animation-delay: 1.2s;
+    right: 17%;
+    top: 5%;
+    font-size: 58px;
+    animation-delay: -1.8s;
+    animation-duration: 6.4s;
 }
 
 .decor.lock {
-    top: 245px;
-    left: 20px;
-
-    font-size: 25px;
-
-    opacity: .55;
-
-    animation-delay: 2.3s;
+    left: 8%;
+    bottom: 34%;
+    font-size: 43px;
+    animation-delay: -3s;
+    animation-duration: 5.6s;
 }
 
 .decor.folder {
-    right: 75px;
-    top: 180px;
-
-    font-size: 27px;
-
-    opacity: .55;
-
-    animation-delay: 1.5s;
+    right: 1%;
+    top: 47%;
+    font-size: 55px;
+    animation-delay: -2.2s;
+    animation-duration: 6.6s;
 }
 
 .decor.photo {
-    right: 50px;
-    bottom: 135px;
-
-    font-size: 26px;
-
-    opacity: .55;
-
-    animation-delay: 2.7s;
+    left: 23%;
+    top: 7%;
+    font-size: 43px;
+    animation-delay: -.9s;
+    animation-duration: 5.9s;
 }
 
 .decor.star {
-    left: 125px;
-    bottom: 25px;
-
-    font-size: 23px;
-
-    opacity: .55;
-
-    animation-delay: .8s;
+    left: 5%;
+    top: 10%;
+    font-size: 34px;
+    animation-delay: -2.5s;
+    animation-duration: 6.1s;
 }
 
+.decor.document {
+    left: 31%;
+    bottom: 3%;
+    font-size: 45px;
+    animation-delay: -1.2s;
+    animation-duration: 6.7s;
+}
 
-/* Petits traits */
-
+/* Petits carrés lumineux */
 .spark {
     position: absolute;
-
-    width: 12px;
-    height: 4px;
-
-    border-radius: 5px;
-
-    z-index: 1;
-
-    opacity: .65;
-
-    animation: float 4s ease-in-out infinite;
-
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    opacity: .8;
     pointer-events: none;
+    animation: sparkFloat 5s ease-in-out infinite;
 }
 
-.spark.blue {
-    background: #70b8e8;
-}
+.spark.blue { background: #65bdf0; }
+.spark.green { background: #69c99b; }
+.spark.yellow { background: #ffc45b; }
 
-.spark.green {
-    background: #5abb88;
-}
-
-.spark.one {
-    top: 40px;
-    right: 155px;
-
-    transform: rotate(35deg);
-
-    animation-delay: .4s;
-}
-
-.spark.two {
-    top: 125px;
-    left: 125px;
-
-    transform: rotate(-30deg);
-
-    animation-delay: 1.2s;
-}
-
-.spark.three {
-    bottom: 100px;
-    right: 155px;
-
-    transform: rotate(45deg);
-
-    animation-delay: 1.8s;
-}
-
-.spark.four {
-    bottom: 45px;
-    left: 105px;
-
-    transform: rotate(-45deg);
-
-    animation-delay: 2.4s;
-}
-
-.spark.five {
-    top: 215px;
-    right: 20px;
-
-    transform: rotate(20deg);
-
-    animation-delay: 1s;
-}
-
+.spark.one { top: 12%; right: 37%; animation-delay: -.3s; }
+.spark.two { top: 39%; left: 34%; animation-delay: -1.7s; }
+.spark.three { bottom: 27%; right: 31%; animation-delay: -2.4s; }
+.spark.four { bottom: 17%; left: 25%; animation-delay: -3.1s; }
+.spark.five { top: 25%; right: 5%; animation-delay: -1.1s; }
+.spark.six { top: 5%; left: 43%; animation-delay: -2s; }
 
 @keyframes float {
-
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-7px);
-    }
-
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+    50% { transform: translate3d(5px, -17px, 0) rotate(4deg); }
 }
 
+@keyframes atFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-13px) rotate(3deg); }
+}
+
+@keyframes sparkFloat {
+    0%, 100% { transform: translateY(0) scale(.9); opacity: .55; }
+    50% { transform: translateY(-13px) scale(1.15); opacity: 1; }
+}
+
+/* Respect des préférences de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+    .decor, .at-symbol, .spark {
+        animation: none !important;
+    }
+}
 
 /* =========================================
    CHOIX
@@ -719,28 +688,32 @@ footer {
     }
 
     .hero-illustration {
-        min-height: 350px;
+        min-height: 330px;
+        max-width: 520px;
+        margin: 0 auto;
     }
 
-    .hero-illustration img {
-        max-height: 350px;
+    .at-symbol {
+        width: 125px;
+        height: 125px;
+        font-size: 106px;
     }
 
-    .decor {
-        font-size: 25px;
-    }
-
-    .decor.mail,
-    .decor.lock,
-    .decor.folder,
-    .decor.photo,
-    .decor.star {
-        font-size: 20px;
-    }
+    .decor.laptop { font-size: 54px; }
+    .decor.mouse { font-size: 49px; }
+    .decor.phone { font-size: 36px; }
+    .decor.keyboard { font-size: 36px; }
+    .decor.globe { font-size: 39px; }
+    .decor.mail { font-size: 42px; }
+    .decor.lock { font-size: 32px; }
+    .decor.folder { font-size: 40px; }
+    .decor.photo { font-size: 32px; }
+    .decor.star { font-size: 26px; }
+    .decor.document { font-size: 34px; }
 
     .spark {
-        width: 9px;
-        height: 3px;
+        width: 10px;
+        height: 10px;
     }
 
     .start-section {
@@ -868,75 +841,28 @@ ou simplement curieux.
 
 
 
-<div class="hero-illustration">
+<div class="hero-illustration" aria-label="Objets numériques flottants">
 
+    <div class="at-symbol" aria-hidden="true">@</div>
 
-<!-- DÉCORATIONS PRINCIPALES -->
+    <div class="decor laptop" aria-hidden="true">💻</div>
+    <div class="decor mouse" aria-hidden="true">🖱️</div>
+    <div class="decor phone" aria-hidden="true">📱</div>
+    <div class="decor keyboard" aria-hidden="true">⌨️</div>
+    <div class="decor globe" aria-hidden="true">🌐</div>
+    <div class="decor mail" aria-hidden="true">✉️</div>
+    <div class="decor lock" aria-hidden="true">🔒</div>
+    <div class="decor folder" aria-hidden="true">📁</div>
+    <div class="decor photo" aria-hidden="true">🖼️</div>
+    <div class="decor star" aria-hidden="true">✦</div>
+    <div class="decor document" aria-hidden="true">📄</div>
 
-<div class="decor laptop">
-💻
-</div>
-
-<div class="decor mouse">
-🖱️
-</div>
-
-<div class="decor phone">
-📱
-</div>
-
-<div class="decor keyboard">
-⌨️
-</div>
-
-<div class="decor globe">
-🌐
-</div>
-
-
-<!-- PETITS ÉLÉMENTS -->
-
-<div class="decor mail">
-📧
-</div>
-
-<div class="decor lock">
-🔒
-</div>
-
-<div class="decor folder">
-📁
-</div>
-
-<div class="decor photo">
-🖼️
-</div>
-
-<div class="decor star">
-✨
-</div>
-
-
-<!-- PETITS TRAITS -->
-
-<div class="spark blue one"></div>
-
-<div class="spark green two"></div>
-
-<div class="spark blue three"></div>
-
-<div class="spark green four"></div>
-
-<div class="spark blue five"></div>
-
-
-<!-- ILLUSTRATION -->
-
-<img
-src="illustration-accueil.png"
-alt="Illustration d'une personne présentant le Centre Multimédia du CCAS"
->
-
+    <div class="spark blue one"></div>
+    <div class="spark green two"></div>
+    <div class="spark blue three"></div>
+    <div class="spark green four"></div>
+    <div class="spark blue five"></div>
+    <div class="spark yellow six"></div>
 
 </div>
 
