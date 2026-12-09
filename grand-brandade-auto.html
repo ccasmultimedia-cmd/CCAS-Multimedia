@@ -325,10 +325,10 @@ function streetWorldPoint(lat,lon){
   return [(lon-GEO.lon0)*GEO.kx,-(lat-GEO.lat0)*GEO.kz];
 }
 async function loadStreetNames(){
-  const south=GEO.lat0-D[ 'E' ][3]/GEO.kz;
-  const north=GEO.lat0-D[ 'E' ][2]/GEO.kz;
-  const west=GEO.lon0+D[ 'E' ][0]/GEO.kx;
-  const east=GEO.lon0+D[ 'E' ][1]/GEO.kx;
+  const south=GEO.lat0-E[3]/GEO.kz;
+  const north=GEO.lat0-E[2]/GEO.kz;
+  const west=GEO.lon0+E[0]/GEO.kx;
+  const east=GEO.lon0+E[1]/GEO.kx;
   const bbox=[south,west,north,east].join(',');
   const query='[out:json][timeout:25];way["highway"]["name"]('+bbox+');out geom;';
   const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
@@ -386,7 +386,6 @@ function updateStreetName(now){
   }
   if(now>streetShowUntil)streetLabel.classList.remove('show');
 }
-loadStreetNames();
 
 function ribbon(g,p,w,y,c){
   for(let i=1;i<p.length;i++){
@@ -596,6 +595,7 @@ gW.forEach((g,i)=>mesh(g,FAC[i]));gB.forEach((g,i)=>mesh(g,GFS[i]));
 const roofGeo=mesh(gR,TX_ROOF);mesh(gA,TX_ASPH);mesh(gP,TX_PAVE);mesh(gG,TX_GRASS);mesh(gF,null);mesh(gWt,TX_WATER);mesh(gM,null);
 /* ---------- photo aérienne IGN (BD ORTHO, Licence Ouverte) : chargée autour du joueur ---------- */
 const GEO=D.GEO,ZM=18,N2=2**ZM,RAVG=[.66,.30,.17],tiles=new Map();
+loadStreetNames(); // après l'initialisation des coordonnées
 let tileT=0,oks=0,errs=0;
 const wx=lon=>(lon-GEO.lon0)*GEO.kx,wz=lat=>-(lat-GEO.lat0)*GEO.kz;
 const t2lon=x=>x/N2*360-180,t2lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/N2)))*180/Math.PI;
