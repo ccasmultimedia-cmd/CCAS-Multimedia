@@ -331,12 +331,14 @@ async function loadStreetNames(){
   const east=GEO.lon0+E[1]/GEO.kx;
   const bbox=[south,west,north,east].join(',');
   const query='[out:json][timeout:25];way["highway"]["name"]('+bbox+');out geom;';
-  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
   for(const endpoint of endpoints){
+    let timer;
     try{
-      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
-      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(query),signal:controller.signal});
-      clearTimeout(timer);
+      const controller=new AbortController();
+      timer=setTimeout(()=>controller.abort(),45000);
+      /* GET évite les pré-requêtes CORS parfois déclenchées par les POST depuis GitHub Pages. */
+      const response=await fetch(endpoint+'?data='+encodeURIComponent(query),{method:'GET',mode:'cors',cache:'no-store',signal:controller.signal});
       if(!response.ok)throw new Error('HTTP '+response.status);
       const data=await response.json(),segments=[];
       for(const way of data.elements||[]){
@@ -354,8 +356,11 @@ async function loadStreetNames(){
         console.info('Noms de rues chargés : '+segments.length+' segments');
         return;
       }
+      console.warn('Aucune rue nommée reçue depuis '+endpoint);
     }catch(err){console.warn('Chargement des noms de rues impossible depuis '+endpoint,err)}
+    finally{if(timer)clearTimeout(timer)}
   }
+  console.error('Noms de rues indisponibles : les services OpenStreetMap n’ont pas répondu.');
 }
 function nearestStreetName(x,z){
   let best=null,bestD2=Infinity;
