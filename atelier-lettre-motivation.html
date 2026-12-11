@@ -1,0 +1,78 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atelier lettre de motivation</title>
+<style>
+:root{--blue:#245b87;--pale:#eaf2f8;--green:#26745b;--ink:#243247;--muted:#617086;--line:#d9e1e8}*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line);padding:25px 18px}.wrap,main{max-width:980px;margin:auto}.eyebrow{color:var(--blue);font-weight:750;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:7px 0}h2{font-size:1.35rem;margin:0 0 8px}h3{margin:6px 0}.sub,.muted,.small{color:var(--muted)}main{padding:24px 16px 45px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #20304008}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.mode{background:white;border:2px solid var(--line);border-radius:13px;padding:20px;text-align:left;color:inherit;cursor:pointer;min-height:170px;font:inherit}.mode:hover,.mode:focus{border-color:var(--blue);outline:3px solid #245b8720}.mode b{color:var(--blue);font-size:1.1rem}.mode p{color:var(--muted)}button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:11px 16px;cursor:pointer}.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.secondary{background:var(--pale);color:var(--blue)}.quiet{background:white;color:var(--blue);border:1px solid var(--line)}button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #75a9d055;outline-offset:1px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hidden{display:none!important}.progress{height:8px;background:#e6edf2;border-radius:20px;margin:15px 0 20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}.count{color:var(--muted);font-size:.9rem;font-weight:700}label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{width:100%;border:1px solid #bdc9d4;border-radius:8px;padding:11px;font:inherit;color:var(--ink);background:white}textarea{min-height:105px;resize:vertical}.hint{display:block;font-size:.88rem;color:var(--muted);font-weight:400}.example,.note{background:#f5f8fb;border-left:4px solid #91adc2;padding:10px 13px;border-radius:6px;margin:12px 0;color:#42556a}.note{background:#fff8e9;border-color:#d7ad60;color:#664b24}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.preview{background:white;border:1px solid #cfd7df;border-radius:7px;padding:clamp(22px,5vw,52px);max-width:780px;margin:18px auto;color:#222}.meta{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.95rem}.preview h3{text-align:center;margin:30px 0;letter-spacing:.04em}.preview textarea{min-height:410px;border:1px dashed #aab8c5;line-height:1.8}.small{font-size:.88rem}footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}@media(max-width:650px){.grid,.two{grid-template-columns:1fr}.panel{padding:17px}.mode{min-height:0}}@media print{@page{size:A4;margin:2cm}body{background:white;font:12pt Georgia,serif}header,footer,.no-print,#start,#guided,#free{display:none!important}main{padding:0}#done{display:block!important}#done>.panel{display:none!important}.preview{border:0;box-shadow:none;padding:0;margin:0;max-width:none}.preview textarea{border:0;min-height:0;resize:none;font:12pt/1.8 Georgia,serif;color:#111;padding:0}.meta{font-size:11pt}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Centre Multimédia du CCAS</div><h1>Mon atelier de lettre de motivation</h1><p class="sub">Un outil pour présenter votre candidature avec vos mots, vos expériences et vos compétences.</p></div></header>
+<main>
+<section id="start" class="panel"><h2>Comment souhaitez-vous créer votre lettre ?</h2><p>Choisissez la méthode qui vous convient. Les deux parcours mènent à la même lettre, que vous pourrez relire et enregistrer en PDF.</p>
+<div class="grid"><button class="mode" id="chooseGuided" type="button"><b>1. Je suis guidé</b><p>Je réponds à quelques questions simples, une étape après l'autre. Des exemples m'aident à trouver mes idées.</p><strong>Commencer le parcours guidé →</strong></button>
+<button class="mode" id="chooseFree" type="button"><b>2. Je préfère remplir directement</b><p>Je complète les différentes rubriques de la lettre à mon rythme, sur une seule page.</p><strong>Accéder au formulaire libre →</strong></button></div>
+<div class="note"><strong>Confidentialité :</strong> vos réponses restent dans cette page pendant votre utilisation. Elles ne sont pas envoyées ni enregistrées sur un serveur.</div></section>
+<section id="guided" class="panel hidden"><div class="count" id="stepCount"></div><div class="progress"><span id="progressBar"></span></div><div id="guidedQuestion"></div><div class="actions"><button class="quiet" id="back">← Précédent</button><button class="primary" id="next">Continuer →</button><button class="quiet" id="cancelG">Revenir au choix</button></div></section>
+<section id="free" class="panel hidden"><h2>Ma lettre, rubrique par rubrique</h2><p>Remplissez les champs que vous connaissez. Vous pouvez laisser une rubrique vide si elle ne vous concerne pas.</p><div id="freeFields"></div><div class="actions"><button class="primary" id="makeFree">Créer ma lettre →</button><button class="quiet" id="cancelF">Revenir au choix</button></div></section>
+<section id="done" class="hidden"><div class="panel no-print"><h2>Votre lettre est prête à être relue</h2><p>Vérifiez les informations et corrigez le texte si nécessaire.</p><div class="note">Vérifiez les noms, coordonnées et compétences. La lettre doit correspondre à votre situation réelle.</div><div class="actions"><button class="green" id="pdf">Télécharger / imprimer en PDF</button><button class="secondary" id="edit">Modifier mes réponses</button><button class="quiet" id="restart">Créer une autre lettre</button></div><p class="small">Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » comme destination.</p></div>
+<article class="preview"><div class="meta"><div id="candidate"></div><div id="company"></div></div><h3>LETTRE DE MOTIVATION</h3><p id="subject"></p><textarea id="letter" aria-label="Texte complet de la lettre à relire et modifier"></textarea></article></section>
+</main><footer>Un outil d'aide à la rédaction – Centre Multimédia du CCAS</footer>
+<script>
+(()=>{"use strict";
+const defs=[
+["name","Votre prénom et votre nom","Ex. : Marie Dupont","text",true],
+["address","Votre adresse","Numéro et rue, code postal, ville","text"],
+["phone","Votre numéro de téléphone","Ex. : 06 00 00 00 00","text"],
+["email","Votre adresse e-mail","Ex. : marie@email.fr","email"],
+["company","Nom de l'entreprise ou de la structure","Si vous le connaissez","text"],
+["recipient","Nom du destinataire","Ex. : Madame, Monsieur","text"],
+["companyAddress","Adresse de l'entreprise","Facultatif","text"],
+["job","Poste recherché","Ex. : Peintre en bâtiment","text",true],
+["sector","Secteur d'activité","Choisir un secteur","select"],
+["experience","Vos expériences et activités","Emplois, stages, missions ou activités utiles.","area"],
+["skills","Vos compétences et savoir-faire","Ex. : préparer les surfaces, peindre, utiliser des outils, accueillir le public, entretenir des espaces verts…","area"],
+["qualities","Vos qualités","Ex. : ponctuel(le), sérieux(se), organisé(e), autonome, à l'écoute…","area"],
+["motivation","Pourquoi ce poste vous intéresse-t-il ?","Ex. : J'aime le travail manuel et je souhaite apprendre.","area"],
+["extra","Une information supplémentaire","Disponibilité, permis, mobilité ou autre information utile. Facultatif.","area"]
+];
+const sectorOpts=["Bâtiment","Espaces verts","Secrétariat / administratif","Entretien / nettoyage","Restauration","Commerce / vente","Logistique / manutention","Autre"];
+const questions=[
+["job","Quel poste souhaitez-vous obtenir ?","Indiquez le métier ou le poste recherché.","Exemples : peintre en bâtiment, agent des espaces verts, secrétaire, agent d'entretien."],
+["experience","Qu'avez-vous déjà fait comme travail ou activité ?","Parlez d'un emploi, d'un stage, d'une mission ou d'une activité personnelle.","Exemple : J'ai travaillé sur des chantiers. J'ai préparé les murs, protégé les sols et aidé à peindre les pièces."],
+["skills","Que savez-vous faire ?","Pensez aux gestes professionnels, aux outils, aux logiciels ou aux tâches que vous connaissez.","Exemples : préparer un support, utiliser un rouleau, tailler des haies, classer des dossiers, répondre au téléphone."],
+["qualities","Quelles sont vos qualités au travail ?","Choisissez des qualités qui vous correspondent vraiment.","Exemples : ponctuel(le), soigneux(se), patient(e), autonome, organisé(e), à l'écoute."],
+["motivation","Pourquoi ce poste vous intéresse-t-il ?","Expliquez ce qui vous donne envie de travailler dans ce métier ou cette entreprise.","Exemple : Ce poste m'intéresse car j'apprécie le travail en équipe."],
+["extra","Souhaitez-vous ajouter une information utile ?","Disponibilité, permis ou mobilité. Cette question est facultative.","Exemple : Je suis disponible rapidement et je possède le permis B."],
+["name","Quel est votre prénom et votre nom ?","Ils apparaîtront en haut de votre lettre.",""]
+];
+let data={},step=0,mode="guided";
+const $=id=>document.getElementById(id);
+function show(id){["start","guided","free","done"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
+function field(key){const d=defs.find(x=>x[0]===key),wrap=document.createElement("div"),lab=document.createElement("label");lab.htmlFor="field_"+key;lab.textContent=d[1]+(d[4]?" *":"");wrap.append(lab);let el;
+if(d[3]==="select"){el=document.createElement("select");el.add(new Option("Choisir (facultatif)",""));sectorOpts.forEach(x=>el.add(new Option(x,x)));}
+else if(d[3]==="area"){el=document.createElement("textarea");el.placeholder=d[2];}
+else{el=document.createElement("input");el.type=d[3];el.placeholder=d[2];}
+el.id="field_"+key;el.value=data[key]||"";el.addEventListener("input",()=>data[key]=el.value);wrap.append(el);return wrap;}
+function renderStep(){let q=questions[step],key=q[0];$("stepCount").textContent=`Étape ${step+1} sur ${questions.length}`;$("progressBar").style.width=(100*(step+1)/questions.length)+"%";let root=$("guidedQuestion");root.replaceChildren();let h=document.createElement("h2");h.textContent=q[1];root.append(h);let p=document.createElement("p");p.textContent=q[2];root.append(p);if(q[3]){let ex=document.createElement("div");ex.className="example";ex.textContent=q[3];root.append(ex);}root.append(field(key));$("back").disabled=step===0;$("back").style.opacity=step===0?".45":"1";$("next").textContent=step===questions.length-1?"Préparer ma lettre →":"Continuer →";}
+function renderFree(){let root=$("freeFields");root.replaceChildren();defs.forEach(d=>root.append(field(d[0])));}
+function collect(){defs.forEach(d=>{let e=$("field_"+d[0]);if(e)data[d[0]]=e.value.trim();});}
+function build(){let job=(data.job||"").trim(),name=(data.name||"").trim();let paragraphs=[`Je souhaite vous proposer ma candidature pour le poste de ${job}.`];
+if(data.motivation)paragraphs.push(data.motivation.trim().replace(/[.!?]*$/,".")+" Cette candidature représente pour moi l'occasion de mettre mon intérêt pour ce métier au service de votre structure.");
+if(data.experience)paragraphs.push("Au cours de mon parcours, "+data.experience.trim().replace(/^[A-ZÀ-Ü]/,c=>c.toLowerCase()).replace(/[.!?]*$/,"."));
+if(data.skills)paragraphs.push("Je peux notamment m'appuyer sur les compétences suivantes : "+data.skills.trim().replace(/[.!?]*$/,".") );
+if(data.qualities)paragraphs.push("Dans mon travail, je veille à faire preuve de "+data.qualities.trim().replace(/[.!?]*$/,".") );
+if(data.extra)paragraphs.push(data.extra.trim().replace(/[.!?]*$/,".") );
+paragraphs.push("Je serais heureux(se) de pouvoir vous rencontrer afin de vous présenter plus précisément ma motivation et mon parcours.");
+paragraphs.push("Je vous remercie de l'attention portée à ma candidature et vous prie d'agréer, Madame, Monsieur, mes salutations respectueuses.");
+$("candidate").innerHTML=[name,data.address,data.phone,data.email].filter(Boolean).map(esc).join("<br>");
+$("company").innerHTML=[data.company,data.companyAddress,data.recipient||"Madame, Monsieur"].filter(Boolean).map(esc).join("<br>");
+$("subject").textContent="Objet : Candidature au poste de "+job;
+$("letter").value=paragraphs.join("\n\n")+"\n\n"+name;show("done");}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function start(m){mode=m;data={};if(m==="guided"){step=0;renderStep();show("guided");}else{renderFree();show("free");}}
+$("chooseGuided").onclick=()=>start("guided");$("chooseFree").onclick=()=>start("free");
+$("back").onclick=()=>{if(step>0){step--;renderStep();}};
+$("next").onclick=()=>{let k=questions[step][0],el=$("field_"+k);data[k]=el.value.trim();if(k==="name"&&!data.name){el.focus();el.setCustomValidity("Veuillez indiquer votre prénom et votre nom.");el.reportValidity();el.setCustomValidity("");return;}if(step<questions.length-1){step++;renderStep();}else if(!data.job){step=0;renderStep();}else build();};
+$("cancelG").onclick=$("cancelF").onclick=()=>show("start");
+$("makeFree").onclick=()=>{collect();if(!data.name||!data.job){alert("Merci d'indiquer au minimum votre nom et le poste recherché.");return;}build();};
+$("pdf").onclick=()=>window.print();
+$("edit").onclick=()=>{if(mode==="guided"){step=0;renderStep();show("guided");}else{renderFree();show("free");}};
+$("restart").onclick=()=>{data={};show("start");};
+})();
+</script></body></html>
