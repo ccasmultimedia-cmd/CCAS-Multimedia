@@ -30,9 +30,10 @@
 </section>
 <section id="guided" class="panel hidden"><div class="count" id="stepCount"></div><div class="progress"><span id="progressBar"></span></div><div id="guidedQuestion"></div><div class="actions"><button class="quiet" id="back">← Précédent</button><button class="primary" id="next">Continuer →</button><button class="quiet" id="cancelG">Revenir au choix</button></div></section>
 <section id="free" class="panel hidden"><h2>Ma lettre, rubrique par rubrique</h2><p>Remplissez les champs que vous connaissez. Vous pouvez laisser une rubrique vide si elle ne vous concerne pas.</p><div id="freeFields"></div><div class="actions"><button class="primary" id="makeFree">Créer ma lettre →</button><button class="quiet" id="cancelF">Revenir au choix</button></div></section>
-<section id="done" class="hidden"><div class="panel no-print"><h2>Votre lettre est prête à être relue</h2><p>Vérifiez les informations et corrigez le texte si nécessaire.</p><div class="note">Vérifiez les noms, coordonnées et compétences. La lettre doit correspondre à votre situation réelle.</div><div class="actions"><button class="green" id="pdf">Télécharger / imprimer en PDF</button><button class="secondary" id="edit">Modifier mes réponses</button><button class="quiet" id="restart">Créer une autre lettre</button></div><p class="small">Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » comme destination.</p></div>
+<section id="done" class="hidden"><div class="panel no-print"><h2>Votre lettre est prête à être relue</h2><p>Vérifiez les informations et corrigez le texte si nécessaire.</p><div class="note">Vérifiez les noms, coordonnées et compétences. La lettre doit correspondre à votre situation réelle.</div><div class="actions"><button class="green" id="pdf">Télécharger / imprimer en PDF</button><button class="secondary" id="word">Télécharger en Word / LibreOffice (.docx)</button><button class="secondary" id="edit">Modifier mes réponses</button><button class="quiet" id="restart">Créer une autre lettre</button></div><p class="small">Le fichier Word (.docx) pourra être modifié dans Microsoft Word ou LibreOffice Writer. Pour le PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.</p></div>
 <article class="preview"><div class="meta"><div id="candidate"></div><div id="company"></div></div><h3>LETTRE DE MOTIVATION</h3><p id="subject"></p><textarea id="letter" aria-label="Texte complet de la lettre à relire et modifier"></textarea></article></section>
 </main><footer>Un outil d'aide à la rédaction – Centre Multimédia du CCAS</footer>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 <script>
 (()=>{"use strict";
 const defs=[
@@ -92,6 +93,32 @@ $("next").onclick=()=>{let k=questions[step][0],el=$("field_"+k);data[k]=el.valu
 $("cancelG").onclick=$("cancelF").onclick=()=>show("start");
 $("makeFree").onclick=()=>{collect();if(!data.name||!data.job){alert("Merci d'indiquer au minimum votre nom et le poste recherché.");return;}build();};
 $("pdf").onclick=()=>window.print();
+$("word").onclick=async()=>{
+  const btn=$("word");
+  if(!window.docx){alert("Le module de création du document Word n’a pas pu être chargé. Vérifiez votre connexion Internet puis réessayez.");return;}
+  btn.disabled=true;btn.textContent="Préparation du document…";
+  try{
+    const {Document,Packer,Paragraph,TextRun,AlignmentType}=window.docx;
+    const children=[];
+    const candidate=$("candidate").innerText.trim();
+    const company=$("company").innerText.trim();
+    if(candidate) candidate.split(/\n+/).forEach(line=>children.push(new Paragraph({children:[new TextRun(line)],spacing:{after:40}})));
+    if(company) company.split(/\n+/).forEach(line=>children.push(new Paragraph({alignment:AlignmentType.RIGHT,children:[new TextRun(line)],spacing:{after:40}})));
+    if(candidate||company) children.push(new Paragraph({text:"",spacing:{after:260}}));
+    children.push(new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({text:"LETTRE DE MOTIVATION",bold:true,size:28})],spacing:{before:240,after:420}}));
+    const subject=$("subject").innerText.trim();
+    if(subject) children.push(new Paragraph({children:[new TextRun({text:subject,bold:true})],spacing:{after:360}}));
+    $("letter").value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).forEach((para)=>{
+      children.push(new Paragraph({children:[new TextRun(para)],alignment:AlignmentType.JUSTIFIED,spacing:{after:220,line:360}}));
+    });
+    const doc=new Document({sections:[{properties:{page:{margin:{top:1134,right:1134,bottom:1134,left:1134}}},children}]});
+    const blob=await Packer.toBlob(doc);
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");
+    const base=($("field_name")?.value||$("candidate").innerText.split("\n")[0]||"ma-lettre").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase();
+    a.href=url;a.download="lettre-de-motivation-"+(base||"candidat")+".docx";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }catch(err){console.error(err);alert("Une erreur est survenue pendant la création du document Word. Vous pouvez toujours utiliser l’impression PDF.");}
+  finally{btn.disabled=false;btn.textContent="Télécharger en Word / LibreOffice (.docx)";}
+};
 $("edit").onclick=()=>{if(mode==="guided"){step=0;renderStep();show("guided");}else{renderFree();show("free");}};
 
 $("restart").onclick=()=>{data={};show("start");};
