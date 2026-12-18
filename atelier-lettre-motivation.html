@@ -1,13 +1,33 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atelier lettre de motivation</title>
 <style>
 :root{--blue:#245b87;--pale:#eaf2f8;--green:#26745b;--ink:#243247;--muted:#617086;--line:#d9e1e8}*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}header{background:white;border-bottom:1px solid var(--line);padding:25px 18px}.wrap,main{max-width:980px;margin:auto}.eyebrow{color:var(--blue);font-weight:750;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:7px 0}h2{font-size:1.35rem;margin:0 0 8px}h3{margin:6px 0}.sub,.muted,.small{color:var(--muted)}main{padding:24px 16px 45px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #20304008}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.mode{background:white;border:2px solid var(--line);border-radius:13px;padding:20px;text-align:left;color:inherit;cursor:pointer;min-height:170px;font:inherit}.mode:hover,.mode:focus{border-color:var(--blue);outline:3px solid #245b8720}.mode b{color:var(--blue);font-size:1.1rem}.mode p{color:var(--muted)}button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:11px 16px;cursor:pointer}.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.secondary{background:var(--pale);color:var(--blue)}.quiet{background:white;color:var(--blue);border:1px solid var(--line)}button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #75a9d055;outline-offset:1px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hidden{display:none!important}.progress{height:8px;background:#e6edf2;border-radius:20px;margin:15px 0 20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}.count{color:var(--muted);font-size:.9rem;font-weight:700}label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{width:100%;border:1px solid #bdc9d4;border-radius:8px;padding:11px;font:inherit;color:var(--ink);background:white}textarea{min-height:105px;resize:vertical}.hint{display:block;font-size:.88rem;color:var(--muted);font-weight:400}.example,.note{background:#f5f8fb;border-left:4px solid #91adc2;padding:10px 13px;border-radius:6px;margin:12px 0;color:#42556a}.note{background:#fff8e9;border-color:#d7ad60;color:#664b24}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.preview{background:white;border:1px solid #cfd7df;border-radius:7px;padding:clamp(22px,5vw,52px);max-width:780px;margin:18px auto;color:#222}.meta{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.95rem}.preview h3{text-align:center;margin:30px 0;letter-spacing:.04em}.preview textarea{min-height:410px;border:1px dashed #aab8c5;line-height:1.8}.small{font-size:.88rem}footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}@media(max-width:650px){.grid,.two{grid-template-columns:1fr}.panel{padding:17px}.mode{min-height:0}}@media print{@page{size:A4;margin:2cm}body{background:white;font:12pt Georgia,serif}header,footer,.no-print,#start,#guided,#free{display:none!important}main{padding:0}#done{display:block!important}#done>.panel{display:none!important}.preview{border:0;box-shadow:none;padding:0;margin:0;max-width:none}.preview textarea{border:0;min-height:0;resize:none;font:12pt/1.8 Georgia,serif;color:#111;padding:0}.meta{font-size:11pt}}
+
+/* Questionnaire interactif */
+.quiz-intro{margin-top:18px;border:1px solid #cbd9e5;background:#f7fafc;border-radius:13px;padding:18px}
+.quiz-intro h3{color:var(--blue);margin-top:0}.quiz-question{padding:16px 0;border-bottom:1px solid var(--line)}
+.quiz-question:last-child{border-bottom:0}.quiz-question legend{font-weight:750;margin-bottom:10px}
+.quiz-option{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:9px 0;cursor:pointer}
+.quiz-option input{width:auto;margin-top:5px;flex:0 0 auto}.quiz-select{max-width:100%}.quiz-feedback{padding:10px 12px;border-radius:8px;margin-top:9px;font-size:.94rem}
+.quiz-good{background:#eaf6ef;color:#205b3b}.quiz-bad{background:#fff3e8;color:#78451c}.quiz-result{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:18px;background:#f7fafc}
+.quiz-result strong.score{font-size:1.6rem;color:var(--blue)}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.quiz-textarea{min-height:75px}.quiz-check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}.quiz-check input{width:auto;margin-top:6px}
+@media print{#quiz{display:none!important}}
 </style></head><body>
 <header><div class="wrap"><div class="eyebrow">Centre Multimédia du CCAS</div><h1>Mon atelier de lettre de motivation</h1><p class="sub">Un outil pour présenter votre candidature avec vos mots, vos expériences et vos compétences.</p></div></header>
 <main>
 <section id="start" class="panel"><h2>Comment souhaitez-vous créer votre lettre ?</h2><p>Choisissez la méthode qui vous convient. Les deux parcours mènent à la même lettre, que vous pourrez relire et enregistrer en PDF.</p>
 <div class="grid"><button class="mode" id="chooseGuided" type="button"><b>1. Je suis guidé</b><p>Je réponds à quelques questions simples, une étape après l'autre. Des exemples m'aident à trouver mes idées.</p><strong>Commencer le parcours guidé →</strong></button>
 <button class="mode" id="chooseFree" type="button"><b>2. Je préfère remplir directement</b><p>Je complète les différentes rubriques de la lettre à mon rythme, sur une seule page.</p><strong>Accéder au formulaire libre →</strong></button></div>
+<div class="quiz-intro"><h3>Vous souhaitez vous entraîner avant de rédiger ?</h3><p>Faites les exercices pratiques : vrai ou faux, parties de la lettre, préparation de vos idées et premières phrases. Votre score est calculé sur les questions qui ont une réponse précise.</p><button class="secondary" id="openQuiz" type="button">Faire les exercices pratiques</button></div>
 <div class="note"><strong>Confidentialité :</strong> vos réponses restent dans cette page pendant votre utilisation. Elles ne sont pas envoyées ni enregistrées sur un serveur.</div></section>
+<section id="quiz" class="panel hidden">
+<h2>Mes exercices pratiques</h2>
+<p>Avancez à votre rythme. Les deux premiers exercices sont corrigés automatiquement. Les exercices de préparation et de rédaction sont personnels : ils ne sont pas notés, car plusieurs réponses peuvent convenir.</p>
+<div class="progress"><span id="quizProgress"></span></div>
+<div id="quizContent"></div>
+<div id="quizResult" class="quiz-result hidden" aria-live="polite"></div>
+<div class="quiz-actions"><button class="quiet" id="quizHome" type="button">Retour à l'atelier</button><button class="secondary" id="quizReset" type="button">Recommencer les exercices</button></div>
+</section>
 <section id="guided" class="panel hidden"><div class="count" id="stepCount"></div><div class="progress"><span id="progressBar"></span></div><div id="guidedQuestion"></div><div class="actions"><button class="quiet" id="back">← Précédent</button><button class="primary" id="next">Continuer →</button><button class="quiet" id="cancelG">Revenir au choix</button></div></section>
 <section id="free" class="panel hidden"><h2>Ma lettre, rubrique par rubrique</h2><p>Remplissez les champs que vous connaissez. Vous pouvez laisser une rubrique vide si elle ne vous concerne pas.</p><div id="freeFields"></div><div class="actions"><button class="primary" id="makeFree">Créer ma lettre →</button><button class="quiet" id="cancelF">Revenir au choix</button></div></section>
 <section id="done" class="hidden"><div class="panel no-print"><h2>Votre lettre est prête à être relue</h2><p>Vérifiez les informations et corrigez le texte si nécessaire.</p><div class="note">Vérifiez les noms, coordonnées et compétences. La lettre doit correspondre à votre situation réelle.</div><div class="actions"><button class="green" id="pdf">Télécharger / imprimer en PDF</button><button class="secondary" id="edit">Modifier mes réponses</button><button class="quiet" id="restart">Créer une autre lettre</button></div><p class="small">Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » comme destination.</p></div>
@@ -43,7 +63,7 @@ const questions=[
 ];
 let data={},step=0,mode="guided";
 const $=id=>document.getElementById(id);
-function show(id){["start","guided","free","done"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
+function show(id){["start","guided","free","done","quiz"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
 function field(key){const d=defs.find(x=>x[0]===key),wrap=document.createElement("div"),lab=document.createElement("label");lab.htmlFor="field_"+key;lab.textContent=d[1]+(d[4]?" *":"");wrap.append(lab);let el;
 if(d[3]==="select"){el=document.createElement("select");el.add(new Option("Choisir (facultatif)",""));sectorOpts.forEach(x=>el.add(new Option(x,x)));}
 else if(d[3]==="area"){el=document.createElement("textarea");el.placeholder=d[2];}
@@ -73,6 +93,55 @@ $("cancelG").onclick=$("cancelF").onclick=()=>show("start");
 $("makeFree").onclick=()=>{collect();if(!data.name||!data.job){alert("Merci d'indiquer au minimum votre nom et le poste recherché.");return;}build();};
 $("pdf").onclick=()=>window.print();
 $("edit").onclick=()=>{if(mode==="guided"){step=0;renderStep();show("guided");}else{renderFree();show("free");}};
+
 $("restart").onclick=()=>{data={};show("start");};
+// Exercices pratiques interactifs issus du document fourni.
+const quizAnswers={tf:[false,false,true,true,false,true,true],match:["C","A","D","E","B","F"]};
+const roles=["A. Expliquer pourquoi on écrit","B. Terminer poliment la lettre","C. Indiquer qui écrit et comment le contacter","D. S'adresser au recruteur","E. Présenter sa motivation et ses compétences","F. Identifier l'auteur de la lettre"];
+const tfTexts=[
+"Une lettre de motivation est uniquement utile lorsqu'on répond à une offre d'emploi.",
+"Le CV et la lettre de motivation ont le même rôle.",
+"On peut envoyer une lettre de motivation même si l'on n'a pas d'expérience professionnelle.",
+"Il est préférable de personnaliser sa lettre pour chaque entreprise.",
+"Une lettre de motivation doit obligatoirement faire deux pages.",
+"Une candidature spontanée peut être envoyée même si l'entreprise ne recrute pas.",
+"Les qualités personnelles peuvent être valorisées dans une lettre de motivation."
+];
+const tfExplain=[
+"Une lettre peut aussi accompagner une candidature spontanée.",
+"Le CV présente le parcours ; la lettre explique la motivation et le lien avec le poste.",
+"La motivation, les qualités et l'envie d'apprendre peuvent être présentées même sans expérience professionnelle.",
+"Adapter sa lettre à l'entreprise rend la candidature plus pertinente.",
+"Une lettre est généralement courte et adaptée à la candidature ; deux pages ne sont pas obligatoires.",
+"Une candidature spontanée consiste justement à contacter une structure sans répondre à une offre publiée.",
+"Les qualités utiles pour le poste peuvent être mises en valeur, avec des exemples sincères."
+];
+function qLabel(text){let l=document.createElement('label');l.className='quiz-option';l.textContent=text;return l;}
+function renderQuiz(){let root=$("quizContent");root.replaceChildren();$("quizResult").classList.add('hidden');$("quizProgress").style.width='0%';
+let intro=document.createElement('p');intro.className='small';intro.textContent='Exercice 1 – Vrai ou faux ?';root.append(intro);
+tfTexts.forEach((t,i)=>{let fs=document.createElement('fieldset');fs.className='quiz-question';let lg=document.createElement('legend');lg.textContent=(i+1)+'. '+t;fs.append(lg);['Vrai','Faux'].forEach((v,j)=>{let lab=qLabel(v);let inp=document.createElement('input');inp.type='radio';inp.name='tf'+i;inp.value=String(j===0);lab.prepend(inp);fs.append(lab);});root.append(fs);});
+let title=document.createElement('h3');title.textContent='Exercice 2 – Retrouver les parties de la lettre';root.append(title);
+let desc=document.createElement('p');desc.textContent='Choisissez le rôle correspondant à chaque élément.';root.append(desc);
+["Les coordonnées","L'objet","La formule d'appel","Le contenu","La formule de politesse","La signature"].forEach((t,i)=>{let lab=document.createElement('label');lab.textContent=(i+1)+'. '+t;let sel=document.createElement('select');sel.id='match'+i;sel.className='quiz-select';sel.add(new Option('Choisir un rôle',''));roles.forEach((r,j)=>sel.add(new Option(r,String.fromCharCode(65+j))));lab.append(sel);root.append(lab);});
+let t3=document.createElement('h3');t3.textContent='Exercice 3 – Je prépare ma lettre de motivation';root.append(t3);
+let p3=document.createElement('p');p3.textContent='Ces réponses vous aideront à préparer votre candidature. Elles ne sont pas notées.';root.append(p3);
+let search=document.createElement('label');search.textContent='1. Qu’est-ce que je recherche ?';let sel=document.createElement('select');sel.id='prepGoal';['Un emploi','Un stage','Une immersion professionnelle (PMSMP)','Une alternance','Découvrir un métier','Autre'].forEach(x=>sel.add(new Option(x,x)));search.append(sel);root.append(search);
+const prompts=[['prepOther','Autre recherche ou précision','text'],['prepJob','Dans quel secteur ou quel métier ?','text'],['prepCompany','Pourquoi cette entreprise m’intéresse-t-elle ?','area'],['prepQualities','Quelles sont mes qualités ?','checks'],['prepSkills','Quelles tâches sais-je réaliser ? Qu’ai-je appris dans mes expériences professionnelles, personnelles ou au sein du chantier d’insertion ?','area'],['prepLearn','Qu’est-ce que je souhaite apprendre ou développer ?','area']];
+const qualities=['Sérieux / Sérieuse','Ponctuel(le)','Motivé(e)','Dynamique','Organisé(e)','Autonome','Patient(e)','Capable de travailler en équipe','Capable de m’adapter','Envie d’apprendre','Persévérant(e)','Autre'];
+prompts.forEach(([id,label,type])=>{let wrap=document.createElement('div');let l=document.createElement('label');l.textContent=label;wrap.append(l);if(type==='checks'){qualities.forEach(q=>{let x=qLabel(q),inp=document.createElement('input');inp.type='checkbox';inp.name='qualities';inp.value=q;x.prepend(inp);wrap.append(x);});}else{let el=type==='area'?document.createElement('textarea'):document.createElement('input');el.id=id;if(type==='area')el.className='quiz-textarea';wrap.append(el);}root.append(wrap);});
+let t4=document.createElement('h3');t4.textContent='Exercice 4 – Je construis mes premières phrases';root.append(t4);
+let p4=document.createElement('p');p4.textContent='Complétez les phrases avec vos propres mots. Ces réponses ne sont pas notées.';root.append(p4);
+[['phraseStart','Pour commencer : « Je vous contacte aujourd’hui car je souhaite… »'],['phraseQualities','Pour parler de mes qualités : « Je suis une personne… »'],['phraseMotivation','Pour parler de ma motivation : « Cette opportunité me permettrait de… »']].forEach(([id,label])=>{let l=document.createElement('label');l.textContent=label;let a=document.createElement('textarea');a.id=id;a.className='quiz-textarea';root.append(l,a);});
+let t5=document.createElement('h3');t5.textContent='Mon petit mémo';root.append(t5);let checks=['J’ai indiqué mes coordonnées.','J’ai indiqué les coordonnées de l’entreprise.','J’ai précisé l’objet de ma demande.','J’ai expliqué pourquoi je contacte cette entreprise.','J’ai présenté mes qualités et mes compétences.','J’ai expliqué ma motivation.','J’ai terminé par une formule de politesse.','J’ai signé ma lettre.','J’ai relu et corrigé les éventuelles fautes.'];checks.forEach((x,i)=>{let l=qLabel(x),inp=document.createElement('input');inp.type='checkbox';inp.id='memo'+i;l.prepend(inp);root.append(l);});
+let submit=document.createElement('button');submit.type='button';submit.className='primary';submit.textContent='Corriger mes réponses et afficher mon bilan';submit.onclick=gradeQuiz;root.append(submit);
+}
+function gradeQuiz(){let score=0,answered=0,details=[];
+tfTexts.forEach((t,i)=>{let chosen=document.querySelector('input[name="tf'+i+'"]:checked');let fs=document.querySelectorAll('.quiz-question')[i];let fb=document.createElement('div');fb.className='quiz-feedback';if(chosen){answered++;let ok=(chosen.value==='true')===quizAnswers.tf[i];if(ok)score++;fb.classList.add(ok?'quiz-good':'quiz-bad');fb.textContent=(ok?'Bonne réponse. ':'À revoir. ')+tfExplain[i];}else{fb.classList.add('quiz-bad');fb.textContent='Pas de réponse. '+tfExplain[i];}fs.append(fb);});
+const matchNames=['Les coordonnées','L’objet','La formule d’appel','Le contenu','La formule de politesse','La signature'];matchNames.forEach((n,i)=>{let el=$('match'+i),ok=el.value===quizAnswers.match[i],fb=document.createElement('div');if(el.value)answered++;if(ok)score++;fb.className='quiz-feedback '+(ok?'quiz-good':'quiz-bad');fb.textContent=(ok?'Bonne association. ':'À revoir. ')+'Réponse attendue : '+quizAnswers.match[i]+'. '+roles[quizAnswers.match[i].charCodeAt(0)-65].slice(3)+'.';el.insertAdjacentElement('afterend',fb);});
+const total=13,percent=Math.round(score/total*100);$('quizProgress').style.width=percent+'%';
+let completed=['prepGoal','prepOther','prepJob','prepCompany','prepSkills','prepLearn','phraseStart','phraseQualities','phraseMotivation'].filter(id=>$(id)&&$(id).value.trim()).length;let qual=document.querySelectorAll('input[name="qualities"]:checked').length;let memo=document.querySelectorAll('[id^="memo"]:checked').length;
+let result=$('quizResult');result.classList.remove('hidden');result.innerHTML='';let h=document.createElement('h3');h.textContent='Votre bilan';result.append(h);let sc=document.createElement('p');sc.className='score';sc.textContent='Score : '+score+' / '+total+' ('+percent+' %)';result.append(sc);let p=document.createElement('p');p.textContent='Vous avez répondu à '+answered+' questions notées sur '+total+'. Les exercices 3 et 4 sont des exercices personnels : ils ne sont pas inclus dans le score.';result.append(p);let p2=document.createElement('p');p2.textContent='Préparation : '+(completed+ (qual?1:0))+' éléments renseignés ; mémo : '+memo+' / 9 points cochés.';result.append(p2);let p3=document.createElement('p');p3.textContent=percent>=85?'Très bon travail : vous avez bien compris les bases.':percent>=60?'Bon début. Relisez les corrections pour consolider vos connaissances.':'Continuez à vous entraîner : relisez les explications et recommencez les exercices.';result.append(p3);result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('openQuiz').onclick=()=>{renderQuiz();show('quiz');};$('quizHome').onclick=()=>show('start');$('quizReset').onclick=renderQuiz;
 })();
 </script></body></html>
